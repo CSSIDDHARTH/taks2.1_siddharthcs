@@ -1,0 +1,262 @@
+<?xml version="1.0"?>
+<robot name="quadcopter">
+
+  <!-- ================= CENTRAL BODY ================= -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.11 0.11 0.025"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.6 0.6 0.6 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- ================= DIAGONAL ARMS ================= -->
+  <!-- 45-degree rotated arms -->
+
+  <!-- Macro-like repetition (manual) -->
+
+  <!-- Arm 1 -->
+  <link name="arm_1">
+    <visual>
+      <geometry>
+        <box size="0.36 0.035 0.02"/>
+      </geometry>
+      <material name="dark_blue">
+        <color rgba="0.1 0.1 0.6 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="arm_1_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_1"/>
+    <origin xyz="0 0 0" rpy="0 0 0.7854"/>
+  </joint>
+
+  <!-- Arm 2 -->
+  <link name="arm_2">
+    <visual>
+      <geometry>
+        <box size="0.36 0.035 0.02"/>
+      </geometry>
+      <material name="dark_blue"/>
+    </visual>
+  </link>
+
+  <joint name="arm_2_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_2"/>
+    <origin xyz="0 0 0" rpy="0 0 -0.7854"/>
+  </joint>
+
+  <!-- ================= ROTOR + SHAFT + BLADE (x4) ================= -->
+
+  <!-- ========== Rotor 1 ========== -->
+  <link name="rotor_1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.021"/>
+      </geometry>
+      <material name="purple">
+        <color rgba="0.6 0.2 0.6 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="rotor_1_joint" type="fixed">
+    <parent link="arm_1"/>
+    <child link="rotor_1"/>
+    <origin xyz="0.18 0 0"/>
+  </joint>
+
+  <!-- Shaft1 -->
+  <link name="shaft_1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.004" length="0.02"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="shaft_1_joint" type="fixed">
+    <parent link="rotor_1"/>
+    <child link="shaft_1"/>
+    <origin xyz="0 0 0.0105"/>
+  </joint>
+
+  <!-- Blade1 -->
+  <link name="blade_1">
+    <visual>
+      <geometry>
+        <box size="0.16 0.02 0.004"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="blade_1_joint" type="continuous">
+    <parent link="shaft_1"/>
+    <child link="blade_1"/>
+    <origin xyz="0 0 0.01"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- ========== Rotor 2 ========== -->
+  <link name="rotor_2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.021"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+  </link>
+
+  <joint name="rotor_2_joint" type="fixed">
+    <parent link="arm_1"/>
+    <child link="rotor_2"/>
+    <origin xyz="-0.18 0 0"/>
+  </joint>
+
+  <link name="shaft_2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.004" length="0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="shaft_2_joint" type="fixed">
+    <parent link="rotor_2"/>
+    <child link="shaft_2"/>
+    <origin xyz="0 0 0.0105"/>
+  </joint>
+
+  <link name="blade_2">
+    <visual>
+      <geometry>
+        <box size="0.16 0.02 0.004"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="blade_2_joint" type="continuous">
+    <parent link="shaft_2"/>
+    <child link="blade_2"/>
+    <origin xyz="0 0 0.01"/>
+    <axis xyz="0 0 1"/>	
+  </joint>
+
+  <!-- ========== Rotor 3 & 4 (Arm 2 ends) ========== -->
+  <!-- Same structure, mirrored -->
+  <link name="rotor_3" >
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.021"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+  </link>
+  <joint name="rotor_3_joint" type="fixed">
+    <parent link="arm_2"/>
+    <child link="rotor_3"/>
+    <origin xyz="0.18 0 0"/>
+  </joint>
+  <!-- Shaft 3-->
+  <link name="shaft_3">
+    <visual>
+      <geometry>
+        <cylinder radius="0.004" length="0.02"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="shaft_3_joint" type="fixed">
+    <parent link="rotor_3"/>
+    <child link="shaft_3"/>
+    <origin xyz="0 0 0.0105"/>
+  </joint>
+
+  <!-- Blade3 -->
+  <link name="blade_3">
+    <visual>
+      <geometry>
+        <box size="0.16 0.02 0.004"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="blade_3_joint" type="continuous">
+    <parent link="shaft_3"/>
+    <child link="blade_3"/>
+    <origin xyz="0 0 0.01"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  
+
+  <!--Rotor4-->
+  <link name="rotor_4" >
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.021"/>
+      </geometry>
+      <material name="purple"/>
+    </visual>
+  </link>
+  <joint name="rotor_4_joint" type="fixed">
+    <parent link="arm_2"/>
+    <child link="rotor_4"/>
+    <origin xyz="-0.18 0 0"/>
+  </joint>
+   <link name="shaft_4">
+    <visual>
+      <geometry>
+        <cylinder radius="0.004" length="0.02"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="shaft_4_joint" type="fixed">
+    <parent link="rotor_4"/>
+    <child link="shaft_4"/>
+    <origin xyz="0 0 0.0105"/>
+  </joint>
+
+  <!-- Blade 4-->
+  <link name="blade_4">
+    <visual>
+      <geometry>
+        <box size="0.16 0.02 0.004"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="blade_4_joint" type="continuous">
+    <parent link="shaft_4"/>
+    <child link="blade_4"/>
+    <origin xyz="0 0 0.01"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  
+
+
+
+
+</robot>
